@@ -46,105 +46,100 @@
 
 5. Takes a string as input and return the count of each character in the string
               
-  // Takes a string as input and return the count of each character in the string
+			// Takes a string as input and return the count of each character in the string
+			
+			 SOLUTION 1
+			 function characterCount(str) {
+			    let result = {};
+			    for(let i=0;i<= str.length -1; i++) {
+			       let val = str[i].toLowerCase();
+			    //   if(result.hasOwnProperty(val)) {
+			             result[val]++;
+			//         } else {
+			//             result[val] = 1;
+			//         }
+			        if(/[a-z0-9]/.test(val)) {
+			           result.hasOwnProperty(val)? result[val]++ : result[val] = 1;
+			        }
+			     }
+			     console.log(result);
+			}
+			
 
-// SOLUTION 1
-// function characterCount(str) {
-//     let result = {};
-//     for(let i=0;i<= str.length -1; i++) {
-//         let val = str[i].toLowerCase();
-
-// //         if(result.hasOwnProperty(val)) {
-// //             result[val]++;
-// //         } else {
-// //             result[val] = 1;
-// //         }
-
-
-//         if(/[a-z0-9]/.test(val)) {
-//             result.hasOwnProperty(val)? result[val]++ : result[val] = 1;
-//         }
-//     }
-
-//     console.log(result);
-// }
-
-
-// SOLUTION 2
-
-function isAlphanumeric(char) {
-    var code = char.charCodeAt(0);
-    if(!(code > 47 && code < 58) && //numeric (0-9)
-       !(code > 64 && code < 91) && // upper alpha (A_Z)
-       !(code > 96 && code < 123)
-    ) {
-        return false;
-    }
-    return true;
-}
-
-
-// better solution
-function characterCount(str) {
-    let result = {};
-    for(let char of str) {
-        char = char.toLowerCase();
-//         if(/[a-z0-9]/.test(char)) { // for more performance replace regular expression with escaii code
-           if(isAlphanumeric(char)) {
-//             result.hasOwnProperty(val)? result[val]++ : result[val] = 1;
-                result[char] = ++result[char] || 1;
-        }
-    }
-
-
-    console.log(result);
-}
-
-characterCount("This is the capitalone number 87349578");
-
-// performance comparison between regular expression and regex for alphanumeric is here: https://jsperf.com/alphanumeric-charcode-vs-regexp
+			// SOLUTION 2
+			
+			function isAlphanumeric(char) {
+			    var code = char.charCodeAt(0);
+			    if(!(code > 47 && code < 58) && //numeric (0-9)
+			       !(code > 64 && code < 91) && // upper alpha (A_Z)
+			       !(code > 96 && code < 123)
+			    ) {
+			        return false;
+			    }
+			    return true;
+			}
+			
+			
+			// SOLUTION 3 better solution
+			function characterCount(str) {
+			    let result = {};
+			    for(let char of str) {
+			        char = char.toLowerCase();
+			//         if(/[a-z0-9]/.test(char)) { // for more performance replace regular expression with escaii code
+			           if(isAlphanumeric(char)) {
+			//             result.hasOwnProperty(val)? result[val]++ : result[val] = 1;
+			                result[char] = ++result[char] || 1;
+			        }
+			    }
+			
+			
+			    console.log(result);
+			}
+			
+			characterCount("This is the capitalone number 87349578");
+			
+			// performance comparison between regular expression and regex for alphanumeric is here: https://jsperf.com/alphanumeric-charcode-vs-regexp
 
 
-6. Write a function called SAME, which accepts 2 arrays. The function return true if the value in array has its corresponding value squared in second array. The frequency of the arrays must be same
-            Example :
-          
-            
-SAME([1,3,2],[1,9,4])    // true
-SAME([1,2,3], [1,9]).    // false
-SAME([1,2,1],[4,4,1]).   // false (Must be same frequency)
+6. Write a function called SAME, which accepts 2 arrays. The function returns true if the value in the array has its corresponding value squared in second array. The frequency of the arrays must be the same
 
-function SAME(arr1, arr2) {
-    if(arr1.length !== arr2.length) {
-        return false;
-    }
-    for (let i=0; i< arr1.length; i++){
-        let currentIndex = arr2.indexOf(arr1[i]**2);
-        if ( currentIndex === -1){
-            return false;
-        } else {
-            arr2.splice(currentIndex, 1);
-        }
-    }
-    return true;
-}
+        Example          
+		SAME([1,3,2],[1,9,4])    // true
+		SAME([1,2,3], [1,9]).    // false
+		SAME([1,2,1],[4,4,1]).   // false (Must be same frequency)
 
-7. Anagrams
+		function SAME(arr1, arr2) {
+		    if(arr1.length !== arr2.length) {
+		        return false;
+		    }
+		    for (let i=0; i< arr1.length; i++){
+		        let currentIndex = arr2.indexOf(arr1[i]**2);
+		        if ( currentIndex === -1){
+		            return false;
+		        } else {
+		            arr2.splice(currentIndex, 1);
+		        }
+		    }
+		    return true;
+		}
+
+7. Anagrams: 
 Given two strings, write a function to determine if the first string is anagram of the first. An anagram is a string, word, phrase or name formed by rearranging the letters of another. Such as CINEMA formed from ICEMAN
 
 
-	function ValidAnagram(str1, str2) {
-	 if(str1.length !== str2.length) {
-	        return false;
-	    }
-	    for (let char of str1){
-	        let currentIndex = str2.indexOf(char);
-	        if ( currentIndex === -1){
-	            return false;
-	        } else {
-	            str2 = str2.replace(char,'');
-	        }
-	    }
-	    return true;   
-	}
-	console.log(ValidAnagram('rat', 'car')); // false
-	console.log(ValidAnagram('cinema', 'iceman'));  //true
+		function ValidAnagram(str1, str2) {
+		 if(str1.length !== str2.length) {
+		        return false;
+		    }
+		    for (let char of str1){
+		        let currentIndex = str2.indexOf(char);
+		        if ( currentIndex === -1){
+		            return false;
+		        } else {
+		            str2 = str2.replace(char,'');
+		        }
+		    }
+		    return true;   
+		}
+		console.log(ValidAnagram('rat', 'car')); // false
+		console.log(ValidAnagram('cinema', 'iceman'));  //true
