@@ -29,6 +29,5 @@ As we moved towards the YBYO model, as a full stack engineer it's our responsibi
 ## Where it is being used
 
 In a short time since inception Cypress has 15k stars on the github. Now a days big tech companies like CircleCI, Intuit, Amazon etc are using Cypress.
-Internally in Capitalone POC for EASE Bank has been implemented and merged and it's also being used in HCE-Pay
 
 
